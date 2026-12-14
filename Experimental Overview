@@ -1,0 +1,94 @@
+Project description
+
+The Smart Radar Scanning System is an Arduino-based object detection project. 
+It combines an ultrasonic sensor and servo motor to scan the surrounding area.
+The SG90 servo moves the HC-SR04 ultrasonic sensor from 0° to 180° and back.
+At different angular positions, the ultrasonic sensor measures the distance of nearby objects.
+The system uses LEDs, a buzzer and an LCD to provide visual and audible feedback.
+
+Components used in the experiment and Component	Purpose
+Arduino UNO R4 Minima	Main controller
+HC-SR04 ultrasonic sensor	Object detection and distance measurement
+TowerPro SG90 micro servo	Rotates the sensor
+16×2 I2C LCD	Displays radar status
+5 mm red LED	Object detection indication
+5 mm green LED	Clear-area indication
+220 Ω resistors (2)	LED current limiting
+5 V active buzzer	Audible alert
+100 µF capacitor	Power supply stabilization
+Breadboard	Circuit assembly
+Jumper wires	Electrical connections
+USB Type-C cable	Programming and power
+Double-sided tape	Mounting the servo and sensor
+
+
+Working principle
+
+The Smart Radar Scanning System combines servo motor control and ultrasonic distance measurement.
+
+1. Servo scanning
+- The SG90 servo moves from 0° to 180°.
+- It then reverses direction and returns.
+- This movement allows the sensor to scan different directions.
+2. Ultrasonic distance measurement
+- Arduino sends a trigger signal to the HC-SR04 sensor.
+- The sensor emits ultrasonic waves.
+- The waves reflect from nearby objects.
+- Arduino measures the echo time.
+- The distance is calculated from the measured time.
+3. Object detection
+The system uses a configured detection threshold of approximately 20 cm.
+It checks consecutive sensor readings to reduce false detections caused by occasional unstable readings.
+4. Alert system
+When the scanning area is clear
+- Green LED: ON
+- Red LED: OFF
+- Buzzer: OFF
+- LCD: Area Is Empty
+- LCD also displays the scanning angle.
+  When an object is detected
+- Red LED: ON
+- Green LED: OFF
+- Buzzer: ON
+- LCD: OBJECT DETECTED!
+- LCD displays measured distance.
+Experimental procedure
+1. Assemble the Arduino UNO R4 Minima circuit.
+2. Connect the HC-SR04 ultrasonic sensor.
+3. Connect the SG90 servo motor.
+4. Connect the red and green LEDs through 220 Ω resistors.
+5. Connect the active buzzer.
+6. Connect the 16×2 I2C LCD.
+7. Connect the 100 µF capacitor as shown in the experimental wiring diagram.
+8. Mount the servo and ultrasonic sensor securely.
+9. Open Arduino IDE.
+10. Install the hd44780 library if required.
+11. Upload the Smart Radar Scanning System program.
+12. Observe the servo scanning movement.
+13. Place an object within approximately 20 cm of the sensor.
+14. Observe the LED, buzzer and LCD responses.
+15. Remove the object and observe the system returning to its clear-area condition.
+Expected experimental observations
+Experimental condition	Expected output
+System powered ON	Servo starts scanning
+Clear scanning area	Green LED ON
+Object within approximately 20 cm	Red LED ON
+Object detected	Buzzer ON
+Object detected	LCD displays distance and warning
+Object removed	System returns to clear-area condition
+
+
+Applications
+- Basic radar-style scanning systems.
+- Robotic obstacle detection.
+- Automated security monitoring concepts.
+- Object detection systems.
+- Mobile robotics.
+- Embedded control applications.
+
+Conclusion
+The Smart Radar Scanning System demonstrates the integration of multiple electronic components into a single embedded sensing and alert system.
+The experiment provides practical experience in servo motor control, ultrasonic distance measurement, sensor data processing,
+conditional logic and real-time status display. It also demonstrates how different hardware modules can communicate and operate together to 
+perform automated object detection.
+
